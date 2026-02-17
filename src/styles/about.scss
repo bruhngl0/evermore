@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&display=swap');
+
+// ── Variables ──────────────────────────────────────────────
+$cream:       #f9f5ef;
+$ink:         #1a1008;
+$gold:        #C9A84C;
+$gold-light:  #e8c96a;
+$gold-dim:    #a8883a;
+$warm-grey:   #7a6040;
+$card-bg:     #1c1409;
+$card-radius: 18px;
+
+// ── Mixins ─────────────────────────────────────────────────
+@mixin cinzel($size: 12px, $spacing: 3px) {
+  font-family: 'Cinzel', serif;
+  font-size: $size;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
+
+@mixin cormorant($size: 16px, $weight: 300) {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: $size;
+  font-weight: $weight;
+}
+
+@mixin fade-up($delay: 0s) {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease $delay, transform 0.9s ease $delay;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Root ───────────────────────────────────────────────────
+.about-section {
+  background: $cream;
+  padding: 64px 0 80px;
+  overflow: hidden;
+  position: relative;
+
+  // Subtle noise grain overlay
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * { position: relative; z-index: 1; }
+}
+
+// ── Header block ───────────────────────────────────────────
+.about-section__header {
+  text-align: center;
+  padding: 0 28px 48px;
+  @include fade-up(0.1s);
+}
+
+.about-section__eyebrow {
+  @include cinzel(9px, 5px);
+  color: $gold;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.about-section__title {
+  @include cinzel(clamp(22px, 6vw, 36px), 4px);
+  color: $ink;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+
+.about-section__divider {
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, $gold, transparent);
+  margin: 0 auto 28px;
+}
+
+.about-section__intro {
+  @include cormorant(clamp(15px, 3.5vw, 17px), 300);
+  color: $ink;
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+
+  em {
+    font-style: italic;
+    color: $warm-grey;
+  }
+}
+
+// ── Cards list ─────────────────────────────────────────────
+.about-section__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 20px;
+}
+
+// ── Individual card ────────────────────────────────────────
+.about-card {
+  background: $card-bg;
+  border-radius: $card-radius;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  @include fade-up(0.25s);
+
+  // Gold rim on hover
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $card-radius;
+    border: 1px solid transparent;
+    transition: border-color 0.4s ease;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  &:hover::after {
+    border-color: rgba($gold, 0.35);
+  }
+
+  &:hover .about-card__image-inner {
+    transform: scale(1.04);
+  }
+
+  &:hover .about-card__title {
+    color: $gold-light;
+  }
+}
+
+// ── Card image area ────────────────────────────────────────
+.about-card__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.about-card__image-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Gradient overlay on image bottom
+.about-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba($card-bg, 0.6) 70%,
+    $card-bg 100%
+  );
+  z-index: 1;
+}
+
+// ── Card text ──────────────────────────────────────────────
+.about-card__body {
+  padding: 6px 28px 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.about-card__label {
+  @include cinzel(8.5px, 4px);
+  color: $gold;
+  margin-bottom: 10px;
+  display: block;
+  opacity: 0.8;
+}
+
+.about-card__title {
+  @include cormorant(clamp(28px, 7vw, 38px), 400);
+  color: #f0ebe0;
+  font-style: italic;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  transition: color 0.3s ease;
+}
+
+.about-card__divider {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, $gold, transparent);
+  margin-bottom: 18px;
+}
+
+.about-card__text {
+  @include cormorant(clamp(14px, 3.5vw, 15.5px), 300);
+  color: rgba(#f0ebe0, 0.72);
+  line-height: 1.85;
+  text-align: center;
+}
+
+// ── SVG illustrations inside cards ────────────────────────
+.about-card__svg-scene {
+  width: 100%;
+  height: 100%;
+}
+
+// ── Bracelet scene colors ──────────────────────────────────
+.bracelet-hand {
+  fill: #c4956a;
+}
+.bracelet-sleeve {
+  fill: #8a7355;
+}
+.bracelet-metal {
+  fill: none;
+  stroke: url(#goldGrad);
+  stroke-width: 3;
+}
+.bracelet-star {
+  fill: url(#goldGrad);
+}
+
+// ── Necklace scene colors ──────────────────────────────────
+.necklace-surface {
+  fill: #d4c9a8;
+}
+.necklace-chain {
+  fill: none;
+  stroke: url(#goldGrad2);
+  stroke-width: 2;
+}
+.pendant-ring-outer {
+  fill: url(#goldGrad2);
+}
+.pendant-disk {
+  fill: #12100a;
+}
+.pendant-star {
+  fill: url(#goldGrad2);
+}
+
+// ── Floating animation ─────────────────────────────────────
+.float-pendant {
+  animation: floatPendant 5s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+@keyframes floatPendant {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-8px); }
+}
+
+// ── Utility ────────────────────────────────────────────────
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Cinzel:wght@400;500;600&display=swap');
+
+// ── Variables ──────────────────────────────────────────────
+$navy:         #0f1f3d;
+$navy-deep:    #0a1628;
+$navy-mid:     #162a50;
+$cream:        #e8dece;
+$cream-dim:    #a8b8c8;
+$gold:         #C9A84C;
+$gold-light:   #e8c96a;
+$white:        #ffffff;
+
+// ── Mixins ─────────────────────────────────────────────────
+@mixin cinzel($size: 12px, $spacing: 2px, $weight: 400) {
+  font-family: 'Cinzel', serif;
+  font-size: $size;
+  font-weight: $weight;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
+
+@mixin cormorant($size: 15px, $weight: 300) {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: $size;
+  font-weight: $weight;
+}
+
+// ── Root ───────────────────────────────────────────────────
+.footer {
+  background: $navy;
+  position: relative;
+  overflow: hidden;
+  padding: 48px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  // Deep navy vignette at top
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, $navy-deep, transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // Subtle radial glow from center
+  &::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba($navy-mid, 0.8) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ── Top border line ────────────────────────────────────────
+.footer__top-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba($cream-dim, 0.25), transparent);
+  margin-bottom: 40px;
+}
+
+// ── Logo block ─────────────────────────────────────────────
+.footer__logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.footer__logo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.footer__logo-estd {
+  @include cinzel(7px, 3px);
+  color: rgba($cream-dim, 0.5);
+  margin: 0 10px;
+}
+
+.footer__logo-emblem {
+  border: 1.5px solid rgba($cream-dim, 0.35);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: rgba($gold, 0.6);
+  }
+}
+
+.footer__logo-name {
+  @include cinzel(22px, 5px, 500);
+  color: $white;
+  line-height: 1;
+  margin-bottom: 5px;
+  transition: color 0.3s;
+
+  &:hover { color: $gold-light; }
+}
+
+.footer__logo-sub {
+  @include cinzel(8px, 5px, 400);
+  color: rgba($cream-dim, 0.5);
+}
+
+// ── Divider ────────────────────────────────────────────────
+.footer__divider {
+  width: 1px;
+  height: 24px;
+  background: rgba($cream-dim, 0.25);
+  margin: 0 16px;
+}
+
+// ── Contact row ────────────────────────────────────────────
+.footer__contact {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer__contact-item {
+  @include cormorant(17px, 400);
+  color: $white;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: color 0.25s;
+  padding: 0 12px;
+
+  &:hover { color: $gold-light; }
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.footer__contact-pipe {
+  @include cormorant(20px, 300);
+  color: rgba($cream-dim, 0.35);
+  user-select: none;
+}
+
+// ── Social icons row ───────────────────────────────────────
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.footer__social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba($cream-dim, 0.3);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: $cream-dim;
+  transition:
+    border-color 0.3s,
+    background   0.3s,
+    color        0.3s,
+    transform    0.25s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  &:hover {
+    border-color: $gold;
+    background:   rgba($gold, 0.12);
+    color:        $gold-light;
+    transform:    translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0px) scale(0.96);
+  }
+}
+
+// ── Bottom rule ────────────────────────────────────────────
+.footer__bottom-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba($cream-dim, 0.2), transparent);
+  margin-bottom: 20px;
+}
+
+// ── Copyright ──────────────────────────────────────────────
+.footer__copy {
+  @include cormorant(13.5px, 300);
+  color: rgba($cream-dim, 0.55);
+  text-align: center;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .footer__copy-icon {
+    font-size: 14px;
+    color: rgba($cream-dim, 0.4);
+  }
+}
